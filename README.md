@@ -1,8 +1,21 @@
 # Embedded-Firmware Roadmap Course Website
 
-Static, offline-ready, bilingual (`EN+VI`) interactive course shell for the 13-month Embedded-Firmware Roadmap (`L01`–`L34`, `G1`–`G4`, `C1`).
+Static, offline-ready, bilingual (`EN+VI`) interactive course website for the 13-month Embedded-Firmware Roadmap (`L01`–`L34`, `G1`–`G4`, `C1`).
 
-Website tĩnh, sẵn sàng chạy ngoại tuyến (offline), song ngữ (`EN+VI`) cho lộ trình học Firmware Nhúng 13 tháng (`L01`–`L34`, `G1`–`G4`, `C1`).
+Website khóa học tĩnh, sẵn sàng chạy ngoại tuyến (offline), song ngữ (`EN+VI`) cho lộ trình học Firmware Nhúng 13 tháng (`L01`–`L34`, `G1`–`G4`, `C1`).
+
+---
+
+## 0. Course Documentation & Build Progress / Tài liệu Khóa học & Tiến độ Xây dựng
+
+- **Course Handbook & Architecture Guide**: Read [docs/COURSE_GUIDE.md](./docs/COURSE_GUIDE.md) for the complete pedagogy, 13-month roadmap overview, hardware & electrical safety rules, Strict C11 coding discipline, learner guide, and Phase 2 authoring guide.
+- **Sổ tay Khóa học & Hướng dẫn Kiến trúc**: Xem [docs/COURSE_GUIDE.md](./docs/COURSE_GUIDE.md) để nắm đầy đủ triết lý giảng dạy, tổng quan lộ trình 13 tháng, quy tắc an toàn phần cứng & điện tử, bộ quy tắc C11 kỷ luật thép, hướng dẫn học viên và quy trình biên soạn Giai đoạn 2.
+- **Current Built Pages (`2 / 39`)**:
+  - **Phase 0 Complete**: `L01` (*WSL2 + Clang + ASan/UBSan*) and `L02 [HW]` (*STM32 toolchain, flashing, and SWD debugging*).
+  - **Remaining (`L03`–`L34`, `G1`–`G4`, `C1`)**: Scaffolded in `src/roadmap/plan.js` and `src/registry.js` (`Coming soon` until built via `BUILD <ID>`).
+- **Các trang đã hoàn thiện (`2 / 39`)**:
+  - **Hoàn thành Phase 0**: `L01` (*WSL2 + Clang + ASan/UBSan*) và `L02 [HW]` (*Công cụ STM32, nạp chương trình và gỡ lỗi SWD*).
+  - **Các mục còn lại (`L03`–`L34`, `G1`–`G4`, `C1`)**: Đã dựng khung sẵn trong `src/roadmap/plan.js` và `src/registry.js` (`Sắp có` cho tới khi dựng bằng lệnh `BUILD <ID>`).
 
 ---
 
@@ -118,28 +131,14 @@ Nếu bạn cần một tệp `.html` duy nhất mở được trực tiếp b�
 ## 4. Deploy to GitHub Pages / Đưa lên GitHub Pages
 
 ### English
-1. Initialize a Git repository in this project root (if not already initialized), commit all files, and push to a GitHub repository on branch `main`:
-   ```powershell
-   git init -b main
-   git add .
-   git commit -m "Initialize Embedded Firmware Roadmap Course shell"
-   git remote add origin https://github.com/<your-user>/<your-repo>.git
-   git push -u origin main
-   ```
-2. On GitHub, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+1. Push your repository to GitHub on branch `main`.
+2. On GitHub, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. *(Note: On GitHub Free accounts, GitHub Pages requires a Public repository; Private repositories need GitHub Pro or can use Cloudflare Pages below.)*
 3. The included `.github/workflows/deploy.yml` runs `npm ci` and `npm run build`, uploads `./dist`, and deploys automatically on every push to `main` (or manually via **Actions → Run workflow**).
 4. Because `vite.config.js` uses `base: './'` and `src/App.jsx` uses `HashRouter` (`#/...`), sub-path deployments such as `https://<your-user>.github.io/<your-repo>/` work across deep links and page refreshes (`F5`) without returning `404`.
 
 ### Tiếng Việt
-1. Khởi tạo kho Git tại thư mục gốc dự án này (nếu chưa có), commit toàn bộ tệp và đẩy lên kho GitHub ở nhánh `main`:
-   ```powershell
-   git init -b main
-   git add .
-   git commit -m "Initialize Embedded Firmware Roadmap Course shell"
-   git remote add origin https://github.com/<your-user>/<your-repo>.git
-   git push -u origin main
-   ```
-2. Trên GitHub, vào **Settings → Pages → Build and deployment → Source** và chọn **GitHub Actions**.
+1. Đẩy kho mã lên GitHub ở nhánh `main`.
+2. Trên GitHub, vào **Settings → Pages → Build and deployment → Source** và chọn **GitHub Actions**. *(Lưu ý: Với tài khoản GitHub Free, GitHub Pages yêu cầu repository ở chế độ Public; repo Private cần gói GitHub Pro hoặc dùng Cloudflare Pages ở mục 5.)*
 3. Tệp `.github/workflows/deploy.yml` đi kèm sẽ tự chạy `npm ci` và `npm run build`, tải thư mục `./dist` lên và xuất bản tự động mỗi khi push vào `main` (hoặc chạy tay tại **Actions → Run workflow**).
 4. Do `vite.config.js` đặt `base: './'` và `src/App.jsx` dùng `HashRouter` (`#/...`), việc chạy trên đường dẫn con như `https://<your-user>.github.io/<your-repo>/` không gặp lỗi `404` khi mở liên kết sâu hay tải lại trang (`F5`).
 
@@ -148,7 +147,7 @@ Nếu bạn cần một tệp `.html` duy nhất mở được trực tiếp b�
 ## 5. Deploy to a Second Free Host (Cloudflare Pages) / Đưa lên Host miễn phí thứ hai (Cloudflare Pages)
 
 ### English
-1. Push your repository to GitHub (or GitLab).
+1. Push your repository (Public or Private) to GitHub (or GitLab).
 2. Log in to the **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
 3. Select your repository and configure the build settings:
    - **Framework preset**: `Vite`
@@ -157,7 +156,7 @@ Nếu bạn cần một tệp `.html` duy nhất mở được trực tiếp b�
 4. Click **Save and Deploy**. Every future push to `main` triggers an automatic static deployment.
 
 ### Tiếng Việt
-1. Đẩy kho mã lên GitHub (hoặc GitLab).
+1. Đẩy kho mã (Public hoặc Private) lên GitHub (hoặc GitLab).
 2. Đăng nhập **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
 3. Chọn kho mã của bạn và điền cấu hình dựng:
    - **Framework preset**: `Vite`
