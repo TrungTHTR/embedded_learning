@@ -1,5 +1,5 @@
 /**
- * Unified Page Registry (Phase 2 — L01 Built)
+ * Unified Page Registry (Phase 2 — L01, L02 Built)
  *
  * Phase 2 Protocol:
  * Add `ID: () => import('./lessons/<ID>/index.js')` (or `./gates/<ID>/index.js`)
@@ -10,6 +10,7 @@ import { PLAN_ITEMS } from './roadmap/plan.js';
 
 const BUILT_LOADERS = {
   L01: () => import('./lessons/L01/index.js'),
+  L02: () => import('./lessons/L02/index.js'),
 };
 
 function getRoutePath(item) {
