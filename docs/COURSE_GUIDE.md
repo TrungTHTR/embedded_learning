@@ -105,7 +105,7 @@ Các cam kết sư phạm cốt lõi:
 
 ### English
 1. Start on the **Roadmap Home** (`#/`) and optionally enter a personal **Start Date** to compute planned calendar windows.
-2. Open a built lesson (`L01`, `L02`, ...) and read parts **1 through 13** in order. Commit your guesses inside every **Think first** box before unlocking the explanation.
+2. Open a built lesson (`L01`, `L02`, `L03`, ...) and read parts **1 through 13** in order. Commit your guesses inside every **Think first** box before unlocking the explanation.
 3. Use the interactive simulations in **Part 7**, inspect target specifics in **Part 8**, and for `[HW]` lessons complete **Part 9** on physical hardware and save your bench observations locally.
 4. Complete all questions in the **Part 12 Prediction Quiz** before clicking **Check my answers**. A lesson marks `Completed` once its quiz is checked, and wrong answers link back to the section to review.
 5. At each **Gate (`G1`–`G4`)** and **Capstone (`C1`)**, record verification evidence for every pass criterion (`Pass` / `Not yet` / `Unknown`). Only when all criteria are `Pass` does the gate mark `Passed`.
@@ -113,7 +113,7 @@ Các cam kết sư phạm cốt lõi:
 
 ### Tiếng Việt
 1. Bắt đầu ở trang chủ **Roadmap** (`#/`) và có thể nhập **Ngày bắt đầu** tùy chọn để tính lịch học dự kiến.
-2. Mở từng bài học đã dựng (`L01`, `L02`, ...) và học tuần tự từ **Phần 1 đến Phần 13**. Hãy chốt câu trả lời trong mọi hộp **Hãy nghĩ trước** trước khi mở giải thích.
+2. Mở từng bài học đã dựng (`L01`, `L02`, `L03`, ...) và học tuần tự từ **Phần 1 đến Phần 13**. Hãy chốt câu trả lời trong mọi hộp **Hãy nghĩ trước** trước khi mở giải thích.
 3. Thử nghiệm các mô phỏng ở **Phần 7**, đối chiếu nền tảng ở **Phần 8**, và với bài `[HW]` hãy làm **Phần 9** trên phần cứng thật rồi lưu nhật ký đo kiểm cục bộ.
 4. Trả lời đủ toàn bộ câu hỏi ở **Phần 12** trước khi bấm **Kiểm tra đáp án**. Bài học chỉ đánh dấu `Đã hoàn thành` sau khi kiểm tra quiz; câu sai sẽ dẫn link quay lại phần cần đọc lại.
 5. Ở mỗi **Gate (`G1`–`G4`)** và **Capstone (`C1`)**, ghi lại bằng chứng cho từng tiêu chí (`Đạt` / `Chưa` / `Chưa rõ`). Chỉ khi mọi tiêu chí đều `Đạt` thì gate mới chuyển trạng thái `Đạt`.

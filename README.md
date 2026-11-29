@@ -10,12 +10,14 @@ Website khóa học tĩnh, sẵn sàng chạy ngoại tuyến (offline), song ng
 
 - **Course Handbook & Architecture Guide**: Read [docs/COURSE_GUIDE.md](./docs/COURSE_GUIDE.md) for the complete pedagogy, 13-month roadmap overview, hardware & electrical safety rules, Strict C11 coding discipline, learner guide, and Phase 2 authoring guide.
 - **Sổ tay Khóa học & Hướng dẫn Kiến trúc**: Xem [docs/COURSE_GUIDE.md](./docs/COURSE_GUIDE.md) để nắm đầy đủ triết lý giảng dạy, tổng quan lộ trình 13 tháng, quy tắc an toàn phần cứng & điện tử, bộ quy tắc C11 kỷ luật thép, hướng dẫn học viên và quy trình biên soạn Giai đoạn 2.
-- **Current Built Pages (`2 / 39`)**:
+- **Current Built Pages (`3 / 39`)**:
   - **Phase 0 Complete**: `L01` (*WSL2 + Clang + ASan/UBSan*) and `L02 [HW]` (*STM32 toolchain, flashing, and SWD debugging*).
-  - **Remaining (`L03`–`L34`, `G1`–`G4`, `C1`)**: Scaffolded in `src/roadmap/plan.js` and `src/registry.js` (`Coming soon` until built via `BUILD <ID>`).
-- **Các trang đã hoàn thiện (`2 / 39`)**:
+  - **Phase 1 Started**: `L03` (*Embedded C11 strict discipline*).
+  - **Remaining (`L04`–`L34`, `G1`–`G4`, `C1`)**: Scaffolded in `src/roadmap/plan.js` and `src/registry.js` (`Coming soon` until built via `BUILD <ID>`).
+- **Các trang đã hoàn thiện (`3 / 39`)**:
   - **Hoàn thành Phase 0**: `L01` (*WSL2 + Clang + ASan/UBSan*) và `L02 [HW]` (*Công cụ STM32, nạp chương trình và gỡ lỗi SWD*).
-  - **Các mục còn lại (`L03`–`L34`, `G1`–`G4`, `C1`)**: Đã dựng khung sẵn trong `src/roadmap/plan.js` và `src/registry.js` (`Sắp có` cho tới khi dựng bằng lệnh `BUILD <ID>`).
+  - **Bắt đầu Phase 1**: `L03` (*Kỷ luật Embedded C11 nghiêm ngặt*).
+  - **Các mục còn lại (`L04`–`L34`, `G1`–`G4`, `C1`)**: Đã dựng khung sẵn trong `src/roadmap/plan.js` và `src/registry.js` (`Sắp có` cho tới khi dựng bằng lệnh `BUILD <ID>`).
 
 ---
 
