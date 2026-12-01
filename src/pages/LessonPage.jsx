@@ -146,8 +146,41 @@ export function LessonPage() {
   const { content, platforms, widgets, lab, quiz } = moduleData;
   const lessonCompleted = Boolean(progress.lessons[planItem.id]?.completed);
 
+  const quickNavItems = [
+    { id: 'part-2-builds-on', label: '02 Builds on' },
+    { id: 'part-3-why', label: '03 Why' },
+    { id: 'part-4-core', label: '04 Core' },
+    { id: 'part-5-terms', label: '05 Terms' },
+    { id: 'part-6-examples', label: '06 Examples' },
+    { id: 'part-7-simulations', label: '07 Sim' },
+    { id: 'part-8-targets', label: '08 Targets' },
+    ...(planItem.hw ? [{ id: 'part-9-lab', label: '09 Lab [HW]' }] : []),
+    { id: 'part-10-mistakes', label: '10 Pitfalls' },
+    { id: 'part-11-recap', label: '11 Recap' },
+    { id: 'part-12-quiz', label: '12 Quiz' },
+    { id: 'sources-heading', label: '13 Sources' },
+  ];
+
+  const jumpTo = (targetId) => {
+    const el = document.getElementById(targetId);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <article>
+      <nav className="lesson-quicknav" aria-label="Lesson section quick jump">
+        {quickNavItems.map((nav) => (
+          <button
+            key={nav.id}
+            type="button"
+            className="quicknav-btn"
+            onClick={() => jumpTo(nav.id)}
+          >
+            {nav.label}
+          </button>
+        ))}
+      </nav>
+
       {/* Part 1: Header */}
       <section id="part-1-header" className="section-block">
         <div className="badge-row" style={{ marginBottom: 'var(--space-2)' }}>

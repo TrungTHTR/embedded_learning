@@ -41,9 +41,11 @@ export function RoadmapHome() {
     ? PLAN_BY_ID[progress.lastVisited.id]
     : null;
 
+  const completionPct = Math.round((stats.completedLessons / stats.totalLessons) * 100);
+
   return (
     <div>
-      <section className="section-block">
+      <section className="section-block hero-panel">
         <div className="badge-row" style={{ marginBottom: 'var(--space-2)' }}>
           <span className="badge badge-info">13-Month Core + Extension</span>
           <span className="badge">{COURSE_META.hoursPerWeek} hrs / week</span>
@@ -61,6 +63,31 @@ export function RoadmapHome() {
           en="Production-depth interactive roadmap from zero prior embedded knowledge to bare-metal STM32F446RE, FreeRTOS, ESP32-S3, CAN bus, fail-safe bootloader, and dual-MCU OTA."
           vi="Lộ trình học tương tác ở độ sâu sản phẩm thực tế, đi từ con số 0 tới STM32F446RE thanh ghi trần, FreeRTOS, ESP32-S3, mạng CAN, bootloader an toàn lỗi và OTA hai vi điều khiển."
         />
+
+        <div style={{ marginTop: 'var(--space-3)' }}>
+          <div className="badge-row" style={{ justifyContent: 'space-between', fontSize: '0.8125rem' }}>
+            <strong>
+              <BilingualText
+                en={`Mission Completion: ${stats.completedLessons}/${stats.totalLessons} lessons (${completionPct}%)`}
+                vi={`Tiến độ hoàn thành: ${stats.completedLessons}/${stats.totalLessons} bài (${completionPct}%)`}
+                inline
+              />
+            </strong>
+            <span className="badge">
+              {stats.builtCount}/{stats.totalItems} <BilingualText en="built" vi="đã dựng" inline />
+            </span>
+          </div>
+          <div
+            className="progress-track"
+            role="progressbar"
+            aria-valuenow={completionPct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Course completion percentage"
+          >
+            <div className="progress-fill" style={{ width: `${completionPct}%` }} />
+          </div>
+        </div>
 
         <div className="stats-grid" style={{ marginTop: 'var(--space-4)' }}>
           <div className="stat-card">

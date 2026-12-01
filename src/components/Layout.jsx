@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { BilingualText } from './BilingualText.jsx';
 import { ProgressStore } from './ProgressStore.jsx';
-import { COURSE_META, PHASES, PLAN_BY_ID } from '../roadmap/plan.js';
+import { COURSE_META, PHASES, PLAN_BY_ID, PLAN_ITEMS } from '../roadmap/plan.js';
 import { getRegistryEntry, isPageBuilt } from '../registry.js';
 import { useApp } from '../context/AppContext.jsx';
 
@@ -40,6 +40,10 @@ export function Layout({ children }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [progressModalOpen]);
 
+  const builtCount = PLAN_ITEMS.filter((i) => isPageBuilt(i.id)).length;
+  const lessonItems = PLAN_ITEMS.filter((i) => i.type === 'lesson');
+  const doneCount = lessonItems.filter((l) => progress.lessons[l.id]?.completed).length;
+
   return (
     <div className="app-shell">
       <a href="#main-content" className="skip-link">
@@ -60,22 +64,26 @@ export function Layout({ children }) {
           </button>
 
           <Link to="/" className="brand-link">
-            <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
-              <rect x="7" y="7" width="18" height="18" rx="3" fill="var(--accent-primary)" />
-              <rect x="11" y="11" width="10" height="10" rx="1.5" fill="var(--bg-surface)" />
+            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="1" y="1" width="30" height="30" rx="6" fill="var(--bg-code)" stroke="var(--accent-primary)" strokeWidth="1.5" />
+              <rect x="8" y="8" width="16" height="16" rx="3" fill="var(--bg-surface)" stroke="var(--accent-primary)" strokeWidth="1.75" />
+              <rect x="12" y="12" width="8" height="8" rx="1.5" fill="var(--accent-primary)" />
               <path
-                d="M11 3v4M16 3v4M21 3v4M11 25v4M16 25v4M21 25v4M3 11h4M3 16h4M3 21h4M25 11h4M25 16h4M25 21h4"
-                stroke="var(--accent-primary)"
-                strokeWidth="2"
+                d="M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4"
+                stroke="var(--wire-clock)"
+                strokeWidth="1.75"
                 strokeLinecap="round"
               />
             </svg>
-            <span className="brand-text">
-              <BilingualText
-                en="Embedded Firmware Roadmap"
-                vi="Lộ trình Firmware Nhúng"
-                inline
-              />
+            <span className="brand-stack">
+              <span className="brand-text">
+                <BilingualText
+                  en="Embedded Firmware Roadmap"
+                  vi="Lộ trình Firmware Nhúng"
+                  inline
+                />
+              </span>
+              <span className="brand-sub">ORBITAL TELEMETRY // C11 · STM32 · ESP32</span>
             </span>
           </Link>
         </div>
@@ -139,6 +147,11 @@ export function Layout({ children }) {
           className={`sidebar ${sidebarOpen ? 'is-open' : ''}`}
           aria-label="Course navigation"
         >
+          <div className="sidebar-telemetry" aria-label="Course telemetry summary">
+            <span>BUILT: {builtCount}/{PLAN_ITEMS.length}</span>
+            <span>DONE: {doneCount}/{lessonItems.length}</span>
+          </div>
+
           <div style={{ marginBottom: 'var(--space-3)' }}>
             <NavLink
               to="/"
